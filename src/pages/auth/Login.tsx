@@ -40,13 +40,17 @@ export default function Login() {
       }
 
       if (res.status === 200) {
+
+        localStorage.setItem("token", data.token);
+        localStorage.setItem("refresh_token", data.refreshToken);
+
         setModalType("success");
         setModalMessage("Login berhasil! 🎉");
         setModalOpen(true);
         setTimeout(() => {
           setModalOpen(false);
-          navigate("/dashboard");
-        }, 5000);
+          navigate("/");
+        }, 3000);
       } else if (res.status === 400 || res.status === 401) {
         setModalType("error");
         setModalMessage(data.message || "Login gagal. Periksa email dan password.");
